@@ -1,0 +1,640 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Sean Teng，儿童学习与独立成长教育者。帮助家长了解孩子、改善亲子互动，培养孩子的自主学习与独立能力。">
+<meta name="theme-color" content="#F8EFE5">
+<title>Sean Teng | 陪孩子成长，培养独立学习的能力</title>
+
+<style>
+:root {
+  --cream: #F8EFE5;
+  --orange: #F15A19;
+  --navy: #19364B;
+  --yellow: #F5B51B;
+  --white: #FFFFFF;
+  --text: #29343B;
+  --muted: #68747B;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont,
+  "Segoe UI", "Microsoft YaHei", sans-serif;
+  color: var(--text);
+  line-height: 1.75;
+  background: #FFFFFF;
+}
+
+a { text-decoration: none; color: inherit; }
+
+.container {
+  width: min(1120px, 90%);
+  margin: auto;
+}
+
+header {
+  background: var(--cream);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid rgba(25,54,75,.08);
+}
+
+.nav {
+  min-height: 76px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  color: var(--navy);
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.logo span { color: var(--orange); }
+
+nav {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+  font-size: 14px;
+  color: var(--navy);
+}
+
+nav a:hover { color: var(--orange); }
+
+.hero {
+  background: var(--cream);
+  padding: 95px 0 110px;
+  overflow: hidden;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  align-items: center;
+  gap: 60px;
+}
+
+.eyebrow {
+  color: var(--orange);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+}
+
+h1 {
+  font-size: clamp(38px, 5vw, 62px);
+  line-height: 1.25;
+  color: var(--navy);
+  margin-bottom: 25px;
+  letter-spacing: -1px;
+}
+
+h1 span { color: var(--orange); }
+
+.hero-text {
+  font-size: 17px;
+  color: #53616A;
+  max-width: 530px;
+  margin-bottom: 32px;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--orange);
+  color: white;
+  padding: 13px 27px;
+  border-radius: 5px;
+  font-weight: 700;
+  transition: .2s;
+}
+
+.btn:hover {
+  background: var(--navy);
+  transform: translateY(-2px);
+}
+
+.hero-art {
+  min-height: 390px;
+  background: var(--navy);
+  border-radius: 180px 180px 25px 25px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 35px;
+  overflow: hidden;
+}
+
+.hero-art::before {
+  content: "";
+  position: absolute;
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
+  background: var(--yellow);
+  opacity: .95;
+  top: -75px;
+  right: -65px;
+}
+
+.hero-art::after {
+  content: "";
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: var(--orange);
+  bottom: -90px;
+  left: -55px;
+}
+
+.art-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  color: white;
+}
+
+.art-content .symbol {
+  font-size: 90px;
+  line-height: 1.4;
+}
+
+.art-content h2 {
+  font-size: 25px;
+  margin-top: 10px;
+}
+
+.art-content p {
+  color: #E8EDF0;
+  font-size: 14px;
+}
+
+section { padding: 90px 0; }
+
+.section-heading {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 50px;
+}
+
+.section-heading .eyebrow { margin-bottom: 10px; }
+
+h2 {
+  color: var(--navy);
+  font-size: clamp(28px, 3.5vw, 38px);
+  line-height: 1.4;
+}
+
+.section-heading p {
+  color: var(--muted);
+  margin-top: 15px;
+}
+
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.pillar {
+  padding: 35px 28px;
+  background: var(--cream);
+  border-radius: 10px;
+  border-bottom: 4px solid var(--yellow);
+}
+
+.pillar:nth-child(2) {
+  border-bottom-color: var(--orange);
+}
+
+.pillar:nth-child(3) {
+  border-bottom-color: var(--navy);
+}
+
+.number {
+  font-size: 32px;
+  color: var(--orange);
+  font-weight: 800;
+  margin-bottom: 15px;
+}
+
+.pillar h3 {
+  color: var(--navy);
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.pillar p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.about {
+  background: var(--navy);
+  color: white;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: 65px;
+  align-items: center;
+}
+
+.about-visual {
+  background: var(--yellow);
+  border-radius: 10px;
+  min-height: 330px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--navy);
+  padding: 30px;
+  text-align: center;
+}
+
+.about-visual .initials {
+  font-size: 65px;
+  font-weight: 900;
+}
+
+.about h2 { color: white; }
+
+.about .eyebrow { color: var(--yellow); }
+
+.about p {
+  color: #D8E1E6;
+  margin-top: 18px;
+}
+
+.products {
+  background: #FFFFFF;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.product {
+  border: 1px solid #E8E8E8;
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+.product-top {
+  background: var(--cream);
+  padding: 28px;
+  min-height: 145px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+}
+
+.product-body { padding: 25px; }
+
+.product h3 {
+  color: var(--navy);
+  font-size: 19px;
+  margin-bottom: 12px;
+}
+
+.product p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.status {
+  display: inline-block;
+  margin-top: 20px;
+  background: #FFF2D4;
+  color: #865A00;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.resources {
+  background: var(--cream);
+  text-align: center;
+}
+
+.resource-box {
+  max-width: 700px;
+  margin: auto;
+  padding: 40px;
+  background: white;
+  border-radius: 10px;
+}
+
+.resource-box h3 {
+  color: var(--navy);
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+.resource-box p {
+  color: var(--muted);
+  margin-bottom: 25px;
+}
+
+.contact {
+  text-align: center;
+  background: white;
+}
+
+.contact p {
+  color: var(--muted);
+  margin: 18px 0 25px;
+}
+
+footer {
+  background: var(--navy);
+  color: #D8E1E6;
+  text-align: center;
+  padding: 28px 15px;
+  font-size: 13px;
+}
+
+footer strong { color: white; }
+
+@media(max-width: 760px) {
+  nav { display: none; }
+
+  .hero { padding: 65px 0 75px; }
+
+  .hero-grid,
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .hero-art { min-height: 300px; }
+
+  .pillars,
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  section { padding: 65px 0; }
+
+  .resource-box { padding: 28px 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#" class="logo">SEAN <span>TENG.</span></a>
+
+    <nav>
+      <a href="#philosophy">教育理念</a>
+      <a href="#about">关于 Sean</a>
+      <a href="#programmes">教育服务</a>
+      <a href="#resources">免费资源</a>
+      <a href="#contact">联系我</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="container hero-grid">
+
+    <div>
+      <div class="eyebrow">
+        CHILD LEARNING & INDEPENDENCE EDUCATOR
+      </div>
+
+      <h1>
+        孩子的成长，<br>
+        不只是<span>成绩。</span>
+      </h1>
+
+      <p class="hero-text">
+        帮助家长更了解自己的孩子，找到更有效的教养方式，
+        培养孩子独立思考、自我管理与自主学习的能力。
+      </p>
+
+      <a href="#philosophy" class="btn">了解我的教育理念 →</a>
+    </div>
+
+    <div class="hero-art">
+      <div class="art-content">
+        <div class="symbol">🌱</div>
+        <h2>让孩子学会成长</h2>
+        <p>理解 · 陪伴 · 培养独立</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="philosophy">
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="eyebrow">MY PHILOSOPHY</div>
+      <h2>了解孩子，才能更好地陪伴孩子成长。</h2>
+      <p>
+        每个孩子都有自己的特点。家长不需要用同一种方式
+        对待所有孩子，而是需要找到适合自己孩子的引导方式。
+      </p>
+    </div>
+
+    <div class="pillars">
+
+      <div class="pillar">
+        <div class="number">01</div>
+        <h3>更了解孩子</h3>
+        <p>
+          了解孩子的个性特点、行为习惯、情绪反应
+          与思考方式，减少误解，建立更好的亲子关系。
+        </p>
+      </div>
+
+      <div class="pillar">
+        <div class="number">02</div>
+        <h3>更有效地教养</h3>
+        <p>
+          根据孩子的特点调整沟通方式、要求与引导方法，
+          不再只是不断催促、责骂或施加压力。
+        </p>
+      </div>
+
+      <div class="pillar">
+        <div class="number">03</div>
+        <h3>培养独立能力</h3>
+        <p>
+          帮助孩子逐步建立责任感、自我管理能力、
+          解决问题的能力，以及自主学习的习惯。
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="container about-grid">
+
+    <div class="about-visual">
+      <div>
+        <div class="initials">ST</div>
+        <h3>SEAN TENG</h3>
+        <p style="color:#19364B;font-size:13px;">
+          Child Learning & Independence Educator
+        </p>
+      </div>
+    </div>
+
+    <div>
+      <div class="eyebrow">ABOUT SEAN</div>
+      <h2>教育，不只是教孩子会做什么。</h2>
+
+      <p>
+        我是一名专注于儿童学习与独立成长的教育者。
+      </p>
+
+      <p>
+        我相信，孩子真正需要培养的，不只是课本上的知识，
+        还有面对问题时的思考能力、管理自己的能力，
+        以及为自己负责的态度。
+      </p>
+
+      <p>
+        我希望通过更实用、更有系统的方式，
+        帮助家长了解孩子，也帮助孩子逐步建立
+        受用一生的学习与生活能力。
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section class="products" id="programmes">
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="eyebrow">HOW I CAN HELP</div>
+      <h2>从了解孩子，到培养孩子的能力。</h2>
+      <p>
+        通过不同的学习资源与教育方案，
+        帮助家长在孩子成长的不同阶段给予更有效的支持。
+      </p>
+    </div>
+
+    <div class="product-grid">
+
+      <div class="product">
+        <div class="product-top">🔍</div>
+        <div class="product-body">
+          <h3>亲子了解与成长指南</h3>
+          <p>
+            透过家长与孩子的特征评估，
+            结合个别情况，提供更有针对性的亲子引导建议。
+          </p>
+          <span class="status">筹备中</span>
+        </div>
+      </div>
+
+      <div class="product">
+        <div class="product-top">💬</div>
+        <div class="product-body">
+          <h3>亲子沟通与教养课程</h3>
+          <p>
+            帮助家长认识孩子的不同特点，
+            学习更适合孩子的沟通、引导与相处方式。
+          </p>
+          <span class="status">筹备中</span>
+        </div>
+      </div>
+
+      <div class="product">
+        <div class="product-top">🚀</div>
+        <div class="product-body">
+          <h3>自主学习成长计划</h3>
+          <p>
+            通过系统化的练习与引导，
+            帮助孩子建立学习习惯、自我管理与独立学习能力。
+          </p>
+          <span class="status">筹备中</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="resources" id="resources">
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="eyebrow">FREE RESOURCES</div>
+      <h2>实用的教育分享，让教养少一点困惑。</h2>
+      <p>
+        分享儿童成长、亲子沟通、学习习惯与独立能力培养的实用知识。
+      </p>
+    </div>
+
+    <div class="resource-box">
+      <h3>别吼了，这才是让孩子听话的底层逻辑</h3>
+      <p>
+        一份帮助家长重新认识亲子沟通与孩子行为的入门读物。
+      </p>
+      <a href="#contact" class="btn">了解免费资源</a>
+    </div>
+
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container">
+
+    <div class="eyebrow">LET'S CONNECT</div>
+    <h2>陪孩子成长，也陪家长一起学习。</h2>
+
+    <p>
+      欢迎关注我的教育分享，一起探索更有效的亲子教养方式。
+    </p>
+
+    <a href="https://www.xiaohongshu.com/"
+       target="_blank" rel="noopener"
+       class="btn">关注教育分享</a>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <strong>SEAN TENG</strong>
+  <p>Child Learning & Independence Educator</p>
+  <p>© 2026 Sean Teng. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
